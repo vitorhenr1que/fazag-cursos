@@ -24,7 +24,7 @@
 }
 .links {
   display: flex;
-  gap: clamp(20px, 2.6vw, 45px);
+  gap: clamp(20px, 2vw, 45px);
   a {
     color: var(--text-main);
     font-weight: 600;
@@ -59,7 +59,7 @@
     color: white;
   }
 }
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .header {
     nav {
       height: 72px;

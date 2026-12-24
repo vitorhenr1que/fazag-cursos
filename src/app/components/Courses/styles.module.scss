@@ -114,3 +114,32 @@
     grid-template-columns: 1fr;
   }
 }
+
+.catalog p {
+  color: var(--text-soft);
+  a, button {
+    background: none;
+    border: none;
+    color: var(--brand-main);
+    text-decoration: underline;
+    font-weight: 700;
+  }
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  color: var(--text-soft);
+  button {
+    border: 1px solid var(--brand-main);
+    border-radius: 28px;
+    padding: 10px 16px;
+    background: white;
+    color: var(--brand-main);
+    font-weight: 600;
+    &[aria-pressed=true] { background: var(--brand-main); color: white; }
+  }
+}

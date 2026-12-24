@@ -1,32 +1,36 @@
-import { NextResponse } from 'next/server';
-import { api } from '../../../services/api';
-import juice from 'juice';
-import "react-quill-new/dist/quill.snow.css"; // Estilos do Quill
-
+import { api } from '../../../services/api'
+import { validContact, hasEssay } from '../../../services/validation'
+import juice from 'juice'
 
 export async function POST(request: Request) {
-
-    const { nome, email, tel, course, ingresso, conheceu, city, bolsa, text } = await request.json()
-
-    console.log(nome, email, tel, course, ingresso, conheceu, city, bolsa)
-    const htmlInline = juice(text); //converter as classes ql-align-text em inline
-    if(htmlInline === undefined){
-        return Response.json({Erro: 'HTMLinLine é UNDEFINED!!'}, {status: 505})
-    }
-    console.log('TESTE HTML INLINE: ', htmlInline)
-    console.log('Chegou na requisição INSCRIÇÃO > EMAIL !!')
-
+  const { nome, email, tel, course, ingresso, conheceu, city, bolsa, text } =
+    (await request.json().catch(() => null)) ?? {}
+  if (
+    !validContact({ nome, email, tel }) ||
+    !course ||
+    !city?.trim?.() ||
+    !ingresso ||
+    (ingresso === 'Vestibular Online' && !hasEssay(text))
+  ) {
+    return Response.json(
+      { error: 'Confira os campos obrigatórios.' },
+      { status: 400 },
+    )
+  }
+  try {
     await api.post('inscricao/sendmail', {
-        nome,
-        email,
-        tel,
-        course,
-        ingresso,
-        conheceu,
-        city,
-        bolsa,
-        text: htmlInline
+      nome,
+      email,
+      tel,
+      course,
+      ingresso,
+      conheceu,
+      city,
+      bolsa,
+      text: ingresso === 'Vestibular Online' ? juice(text) : '<p> </p>',
     })
-
-       return NextResponse.json({nome, email, tel, course, ingresso, conheceu, city, bolsa})
+    return Response.json({ ok: true })
+  } catch {
+    return Response.json({ error: 'Serviço indisponível.' }, { status: 502 })
+  }
 }

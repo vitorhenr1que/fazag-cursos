@@ -24,6 +24,14 @@
     font-size: 18px;
     margin: 0;
   }
+  a {
+    background: var(--brand-main);
+    color: white;
+    font-weight: 700;
+    padding: 15px 24px;
+    border-radius: 40px;
+    &:hover { background: var(--text-main); }
+  }
   ul {
     width: min(100%, 900px);
     text-align: left;

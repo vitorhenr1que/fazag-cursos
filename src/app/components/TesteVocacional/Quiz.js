@@ -1,98 +1,109 @@
-import { useState } from "react";
-import {Question} from './Question'
-import {questions} from './questions'
-import styles from './style.module.scss';
-import styles2 from '../../teste-vocacional/style.module.scss'
-import { ModalVocacional } from '../../components/ModalVocacional'
+'use client'
 
-const professions = {
-    administração: "Administração",
-    ciências_contábeis: "Ciências Contábeis",
-    educação_física: "Educação Física",
-    engenharia_civil: "Engenharia Civil",
-    estética_e_cosmética: "Estética e Cosmética",
-    enfermagem: "Enfermagem",
-    farmácia: "Farmácia",
-    fisioterapia: "Fisioterapia",
-    nutrição: "Nutrição",
-    pedagogia: "Pedagogia",
-    psicologia: "Psicologia",
-    serviço_social: "Serviço Social"
-  };
+import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { track } from '../../services/analytics'
+import { Question } from './Question'
+import { questions, suggest } from './questions'
+import styles from '../../teste-vocacional/style.module.scss'
+import { ModalVocacional } from '../ModalVocacional'
+import { validAreas } from '../../services/quizEmail'
 
+export function Quiz({ courses }) {
+  const [answers, setAnswers] = useState(null)
+  const step = answers?.length
+  const heading = useRef(null)
+  const finished = step === questions.length
 
+  useEffect(() => {
+    if (step === undefined) return
+    heading.current?.focus()
+    if (finished) track('result_view')
+    else track('quiz_question', { question: step + 1 })
+  }, [step, finished])
 
-  export function Quiz(){
-    const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-    const [scores, setScores] = useState({
-      administração: 0,
-      ciências_contábeis: 0,
-      educação_física: 0,
-      engenharia_civil: 0,
-      estética_e_cosmética: 0,
-      enfermagem: 0,
-      farmácia: 0,
-      fisioterapia: 0,
-      nutrição: 0,
-      pedagogia: 0,
-      psicologia: 0,
-      serviço_social: 0
-    });
-    const [finished, setFinished] = useState(false);
-  
-    const handleAnswer = (areas) => { // Ao selecionar resposta - Adiciona novo score e soma e verifica o índice da questão
-      const newScores = { ...scores }; // Pega tudo que está dentro de scores
-      areas.forEach(area => {
-        if (newScores[area] !== undefined) { // se tiver alguma coisa dentro
-          newScores[area] += 1;
-        }
-      });
-      setScores(newScores); // Coloque o novo newScores
-  
-      const nextQuestionIndex = currentQuestionIndex + 1; 
-      if (nextQuestionIndex < questions.length) { //Verificador de próxima questão
-        setCurrentQuestionIndex(nextQuestionIndex);
-      } else {
-        setFinished(true);
-      }
-    };
-  
-    const getTopThreeProfessions = () => { //Pegar top 3 cursos
-      const sortedAreas = Object.keys(scores).sort((a, b) => scores[b] - scores[a]);
-      return sortedAreas.slice(0, 3).map(area => professions[area]);
-    };
-  
-    if (finished) {
-      const topThree = getTopThreeProfessions();
+  function answer(areas) {
+    if (step + 1 === questions.length) track('quiz_complete')
+    setAnswers([...answers, areas])
+  }
 
-      return (
-        <div className={`${styles2.container}`}>
-    
-                <div className={`${styles2.generalContainer} container`}>
-    
-                    <div className={`${styles2.boxQuestionContainer}`}>
-    
-                        <div className={`${styles2.textContainer}`}>
-                        
-                        <div className={`${styles2.textDiv}`}>
-                            <strong className={`${styles2.title}`}>Parabéns por concluir o teste vocacional!</strong>
-                            <span>Baseado nas suas respostas, já calculamos o curso que mais se adapta ao seu perfil.</span>
-                        </div>
-                    </div>
-                        
-                    <ModalVocacional courseOne={topThree[0]} courseTwo={topThree[1]} courseTree={topThree[2]}/>
-                    </div>
-                </div>
-                
-            </div>
-        
-      );
-    }
-  
+  if (answers && !finished) {
     return (
-      <div>
-        <Question question={questions[currentQuestionIndex]} onAnswer={handleAnswer} currentQuestionIndex={currentQuestionIndex} questionIndex={questions.length} />
-      </div>
-    );
-  };
-  
+      <Question
+        heading={heading}
+        question={questions[step]}
+        onAnswer={answer}
+        currentQuestionIndex={step}
+        questionIndex={questions.length}
+      />
+    )
+  }
+
+  const results = suggest(answers || [], courses)
+  const areas = results.map(({ title }) => title.split(' (')[0])
+  const canSend = validAreas(areas)
+
+  return (
+    <section className={styles.panel}>
+      {finished ? (
+        <>
+          <h1 tabIndex={-1} ref={heading}>
+            Cursos para explorar
+          </h1>
+          <p>
+            Estas sugestões combinam com os interesses que você marcou. Em caso
+            de empate, usamos a ordem alfabética.
+          </p>
+          <ol>
+            {results.map(({ uid, title }) => (
+              <li key={uid}>
+                <Link
+                  href={'/cursos/' + uid}
+                  onClick={() =>
+                    track('select_course', { course: uid, position: 'quiz' })
+                  }
+                >
+                  {title} →
+                </Link>
+              </li>
+            ))}
+          </ol>
+          {canSend && (
+            <ModalVocacional
+              courseOne={areas[0]}
+              courseTwo={areas[1]}
+              courseTree={areas[2]}
+              courseIds={results.map((course) => course.uid)}
+            />
+          )}
+          <button type="button" onClick={() => window.print()}>
+            Imprimir ou salvar em PDF
+          </button>
+          <Link href="/#nossos-cursos">Comparar todos os cursos</Link>
+        </>
+      ) : (
+        <>
+          <h1>Teste vocacional</h1>
+          <p>
+            Responda a dez perguntas sobre o que você gosta de fazer. No fim,
+            veja três sugestões de graduação sem precisar preencher um cadastro.
+          </p>
+          <p>
+            Escolha a alternativa mais próxima dos seus interesses. Cada
+            resposta soma um ponto aos cursos relacionados. Use o resultado como
+            ponto de partida para conhecer as opções.
+          </p>
+          <button
+            className={styles.start}
+            onClick={() => {
+              track('quiz_start')
+              setAnswers([])
+            }}
+          >
+            Iniciar o teste
+          </button>
+        </>
+      )}
+    </section>
+  )
+}

@@ -56,3 +56,12 @@ Esse projeto foi desenvolvido com as seguintes tecnologias:
 -----
 
   <h3 align="center"> Desenvolvido por <a href="https://www.linkedin.com/in/vitor-henrique-130b46159/">Vitor Henrique</a> ☕</h3>
+
+## Verificação da campanha 2027.1
+
+Execute `node --test tests/conversao.test.mjs` com Node 24 e `npm run build`.
+
+- **Matrizes** — O modelo de e-mail externo usa `https://fazag.edu.br/static/matrizes/{uid}.pdf`. Valide o conteúdo e o período de cada PDF antes de incluir o UID em `APPROVED_CURRICULA` no servidor. Separe os UIDs com vírgulas. Sem aprovação ou sem resposta PDF ao HEAD, a ficha oferece consulta pelo WhatsApp. Os 16 endereços retornaram 404 na revisão.
+- **Teste vocacional** — As opções e os pesos são exploratórios e precisam de revisão pedagógica. Verifique as chaves do modelo de e-mail externo antes de ampliar `services/quizEmail.js`. O resultado em tela e a impressão independem desse modelo.
+- **Ingresso** — Na troca de período, confira os códigos da Qualinfo e a oferta de Psicologia em `services/courses.js`. A Qualinfo também listou Terapia Ocupacional, sem ficha no catálogo Prismic. Valide a oferta antes de incluí-la.
+- **Medição** — O evento `portal_outbound` indica somente a abertura do portal. A confirmação de inscrição e matrícula depende de retorno do sistema acadêmico. O identificador de jornada e a origem ficam na sessão da aba e na camada de dados. O controle de reenvio evita repetir o cadastro enquanto o formulário permanece montado.

@@ -1,32 +1,37 @@
-import { FaBriefcase, FaGraduationCap, FaHandsHelping, FaMicroscope } from 'react-icons/fa'
+import {
+  FaBriefcase,
+  FaGraduationCap,
+  FaHandsHelping,
+  FaMicroscope,
+} from 'react-icons/fa'
 import { PiSealCheckFill } from 'react-icons/pi'
 import styles from './style.module.scss'
 
 const reasons = [
   {
-    title: 'Estrutura pensada para sua formação prática',
-    text: 'Ambientes de aprendizagem que aproximam teoria, prática e rotina profissional desde a graduação.',
-    icon: FaMicroscope,
+    title: 'Quanto vou pagar?',
+    text: 'Na página do curso que você escolheu, fale com a nossa equipe pelo WhatsApp para saber o valor da mensalidade e quais bolsas estão disponíveis.',
+    icon: FaGraduationCap,
   },
   {
-    title: 'Professores experientes para acompanhar sua jornada',
-    text: 'Docentes preparados para orientar escolhas, desafios acadêmicos e os primeiros passos da carreira.',
-    icon: FaHandsHelping,
-  },
-  {
-    title: 'Tradição e credibilidade em Valença e região',
-    text: 'Mais de duas décadas formando profissionais e fortalecendo oportunidades no Baixo Sul da Bahia.',
-    icon: PiSealCheckFill,
-  },
-  {
-    title: 'Cursos voltados para o mercado',
-    text: 'Formações conectadas com demandas reais, empregabilidade e desenvolvimento profissional.',
+    title: 'Qual turno cabe na minha rotina?',
+    text: 'Compare os turnos no catálogo. Se você trabalha, confirme com a equipe os horários de estágio e das aulas práticas.',
     icon: FaBriefcase,
   },
   {
-    title: 'Uma faculdade para construir o seu futuro',
-    text: 'Aqui, sua escolha de curso vira projeto de vida, com acolhimento e direção para avançar.',
-    icon: FaGraduationCap,
+    title: 'Como chegar ao campus?',
+    text: 'O campus fica no Jardim Grimaldi, em Valença. Use o mapa no fim da página e confira o horário de volta para a sua cidade.',
+    icon: PiSealCheckFill,
+  },
+  {
+    title: 'Quais disciplinas vou estudar?',
+    text: 'Abra a página do curso para consultar a matriz e perguntar em quais semestres começam as atividades práticas.',
+    icon: FaMicroscope,
+  },
+  {
+    title: 'Quais documentos preciso apresentar?',
+    text: 'Os requisitos dependem da forma de ingresso. Na tela de inscrição, peça o edital pelo WhatsApp antes de preencher o cadastro.',
+    icon: FaHandsHelping,
   },
 ]
 
@@ -35,10 +40,11 @@ export function FiveReasons() {
     <section className={styles.trueContainer} aria-labelledby="por-que-fazag">
       <div className={`container ${styles.containerReasons}`}>
         <div className={styles.heading}>
-          <span>Por que escolher a UNIFAZAG?</span>
-          <h2 id="por-que-fazag">Uma formação feita para quem quer sair do lugar</h2>
+          <span>Perguntas frequentes</span>
+          <h2 id="por-que-fazag">Antes de se inscrever</h2>
           <p>
-            Mais do que iniciar um curso, você encontra suporte, estrutura e uma trajetória acadêmica conectada ao futuro que deseja construir.
+            Compare os turnos, conheça as disciplinas e fale com a equipe sobre
+            a rotina do curso que você quer fazer.
           </p>
         </div>
 

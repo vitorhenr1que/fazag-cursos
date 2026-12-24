@@ -69,9 +69,11 @@
 }
 .enviarButton {
   width: 100%;
-  background: var(--red);
+  background: var(--cta);
   margin-top: 24px;
   &:hover {
-    background: var(--cta);
+    background: var(--text-main);
   }
 }
+
+.DialogContent [role="alert"] { display: block; color: var(--cta); margin-top: 8px; }

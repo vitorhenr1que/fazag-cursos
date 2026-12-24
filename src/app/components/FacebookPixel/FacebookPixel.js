@@ -6,7 +6,7 @@ import Script from "next/script"
 export function FacebookPixel(){
     const [loaded, setLoaded] = useState(false)
     const router = useRouter()
-    console.log(router)
+
 
     useEffect(() => {
       if (!loaded) return

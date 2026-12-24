@@ -94,7 +94,7 @@ export function Slide() {
       <div className={styles.inner}>
         <div className={styles.heading}>
           <h2 id="fotos-fazag">
-            Por dentro da <em>UNIFAZAG</em>
+            Conheça o campus em <em>Valença</em>
           </h2>
           {controls()}
         </div>

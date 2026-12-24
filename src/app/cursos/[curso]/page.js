@@ -1,49 +1,73 @@
 import { Footer } from '../../components/Footer'
-import { Courses } from '../../components/Courses'
+import Link from 'next/link'
 import styles from './style.module.scss'
 
 import { InfoCourse } from '../../components/InfoCourse'
-import { getClient } from '../../services/prismic'
+import { getCourses } from '../../services/courses'
+import { notFound } from 'next/navigation'
 import { PrismicNextImage } from '@prismicio/next'
 import { Vagas } from '../../components/Vagas/Vagas'
 
-export async function generateMetadata({ params }) {
+async function findCourse(params) {
   const { curso } = await params
-  const client = getClient()
-  const response = await client.getByUID('courses', curso, {})
-  const course = response.data
+  const course = (await getCourses()).find((item) => item.uid === curso)
+  if (!course) notFound()
+  return course
+}
 
+export async function generateMetadata({ params }) {
+  const course = await findCourse(params)
+  const title = course.title + ' em Valença, BA | UNIFAZAG'
+  const description = [
+    'Graduação em ' + course.title,
+    course.modalidade,
+    course.turn,
+    course.duration,
+    'UNIFAZAG 2027.1',
+  ]
+    .filter(Boolean)
+    .join(' • ')
+  const url = '/cursos/' + course.uid
   return {
-    title: `${course.title} | UNIFAZAG`,
-    description: `Graduação em ${course.title}, ${course.modalidade}, em ${course.duration}`,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      locale: 'pt_BR',
+      images: course.image?.url ? [course.image.url] : [],
+    },
   }
 }
 
 export default async function Cursos({ params }) {
-  const { curso } = await params
-  const client = getClient()
-  const response = await client.getByUID('courses', curso, {})
-  const course = response.data
-
+  const course = await findCourse(params)
+  const paragraphs =
+    course.description?.filter((block) => block.text?.trim()) || []
   return (
-    <main>
+    <main data-course={course.uid} data-turn={course.turn}>
       <div className={styles.imgContainer}>
         <PrismicNextImage
           field={course.image}
+          sizes="100vw"
+          priority
           className={styles.imgCourses}
           alt=""
         />
         <div className={styles.courseTextContainer}>
           <div className={styles.textContainer}>
             <h1>
-              <span>Graduação em</span>
+              <span>Graduação em Valença, BA</span>
               {course.title}
             </h1>
-            <p>{course.description[0].text}</p>
           </div>
           <div className={styles.boxContainer}>
             <div className={styles.textBoxDiv}>
-              <span className={styles.grau}>{course.grau} em</span>
+              {course.grau && (
+                <span className={styles.grau}>{course.grau}</span>
+              )}
 
               <h2 className={styles.courseName}>
                 {course.title.includes('(')
@@ -54,25 +78,39 @@ export default async function Cursos({ params }) {
 
             <div className={styles.ulDiv}>
               <ul>
-                <li>
-                  <strong>Conclusão prevista em:</strong> {course.duration}
-                </li>
-                <li>
-                  <strong>Modalidade do curso:</strong> {course.modalidade}
-                </li>
-                <li>
-                  <strong>Turno:</strong> {course.turn}
-                </li>
+                {course.duration && (
+                  <li>
+                    <strong>Duração</strong> {course.duration}
+                  </li>
+                )}
+                {course.modalidade && (
+                  <li>
+                    <strong>Modalidade</strong> {course.modalidade}
+                  </li>
+                )}
+                {course.turn && (
+                  <li>
+                    <strong>Turno</strong> {course.turn}
+                  </li>
+                )}
               </ul>
             </div>
 
-            <Vagas course={curso} />
+            <Vagas course={course} />
           </div>
         </div>
       </div>
+      {paragraphs.length > 0 && (
+        <section className={styles.about}>
+          <h2>Sobre o curso</h2>
+          {paragraphs.map(({ text }, index) => (
+            <p key={index}>{text}</p>
+          ))}
+        </section>
+      )}
       <InfoCourse
         course={course.title}
-        courseId={curso}
+        courseId={course.uid}
         discipline1={course.discipline1}
         discipline2={course.discipline2}
         discipline3={course.discipline3}
@@ -80,8 +118,10 @@ export default async function Cursos({ params }) {
         discipline5={course.discipline5}
         discipline6={course.discipline6}
       />
-      <Courses />
-      <Footer />
+      <Link className={styles.more} href="/#nossos-cursos">
+        Ver todos os cursos →
+      </Link>
+      <Footer course={course.uid} />
     </main>
   )
 }

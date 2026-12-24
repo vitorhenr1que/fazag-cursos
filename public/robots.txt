@@ -1,3 +1,4 @@
 User-agent: *
-Disallow: /matriz-enviada/
 Allow: /
+
+Sitemap: https://matriculas.fazag.edu.br/sitemap.xml

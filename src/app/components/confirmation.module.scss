@@ -1,0 +1,24 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  width: var(--wrap);
+  max-width: 660px;
+  margin: 6vh auto;
+  background: white;
+  padding: clamp(24px, 5vw, 64px);
+  border-radius: 24px;
+  color: var(--text-main);
+  h1 { font-weight: 700; }
+  p { margin: 0; font-size: 18px; }
+  a { color: var(--brand-main); text-decoration: underline; font-weight: 700; }
+  .action {
+    padding: 14px 24px;
+    background: var(--cta);
+    color: white;
+    text-decoration: none;
+    border-radius: 40px;
+  }
+}

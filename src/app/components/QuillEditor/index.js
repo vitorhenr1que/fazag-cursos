@@ -38,12 +38,11 @@ const modules = { // Quill editor
   // "font"
   ];
 
-export function QuillEditor({ value, onChange, dirty, setDirty }) {
+export function QuillEditor({ value, onChange }) {
   const ReactQuill = useMemo(() => dynamic(() => import('react-quill-new'), { ssr: false }),[]);
 
     return (
         <ReactQuill
-        onKeyDown={() => {if(dirty === false){setDirty(true)}}}
         theme="snow"
         modules={modules}
         formats={formats}

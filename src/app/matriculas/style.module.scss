@@ -16,7 +16,7 @@
   margin: auto;
   border-radius: 22px;
   padding: clamp(24px, 4vw, 54px);
-  h3 {
+  h2 {
     font-weight: 700;
   }
 }
@@ -29,7 +29,9 @@
   background: var(--brand-main);
   color: white;
   text-decoration: none;
-  border-radius: 40px;
+  border-radius: 14px;
+  font-size: 19px;
+  small { display: block; font-size: 15px; font-weight: 400; }
   padding: 15px;
   font-weight: 600;
   &:hover {
@@ -45,3 +47,13 @@
   color: var(--cta);
   font-weight: 700;
 }
+
+.choice {
+  display: grid;
+  gap: 4px;
+  background: #edf5f9;
+  padding: 16px;
+  border-radius: 14px;
+  strong { font-size: 20px; }
+}
+.containerLinks { scroll-margin-top: 24px; }

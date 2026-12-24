@@ -1,4 +1,4 @@
-:root { --wrap: min(88%, 1240px); --red: #e23e43; }
+:root { --wrap: min(88%, 1240px); --red: #bb2934; }
 
 * {
   margin: 0;
@@ -41,3 +41,5 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+:focus-visible { outline: 3px solid #123850; outline-offset: 3px; box-shadow: 0 0 0 4px white; }

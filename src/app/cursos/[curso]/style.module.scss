@@ -65,12 +65,7 @@
       transform: rotate(-2deg);
     }
   }
-  p {
-    font-size: clamp(17px, 1.4vw, 21px);
-    line-height: 1.55;
-    max-width: 61ch;
-    margin: 0;
-  }
+
 }
 .boxContainer {
   background: white;
@@ -114,3 +109,12 @@
     background: linear-gradient(#123850ec, #1b5677cd);
   }
 }
+
+.about {
+  width: var(--wrap);
+  margin: 48px auto 0;
+  h2 { font-weight: 700; }
+  p { max-width: 80ch; line-height: 1.6; font-size: 18px; }
+}
+
+.more { display: block; width: var(--wrap); margin: 40px auto; font-weight: 700; color: var(--brand-main); }
