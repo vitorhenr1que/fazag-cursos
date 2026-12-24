@@ -14,10 +14,6 @@
     border-radius: 36px;
     background: var(--cta);
     color: white;
-    &:last-child {
-      color: var(--brand-main);
-      background: #edf5f9;
-    }
     &:hover { color: white; background: var(--text-main); }
     svg { flex: none; }
   }
