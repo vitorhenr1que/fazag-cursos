@@ -3,9 +3,8 @@ import Link from "next/link"
 
 import styles from './style.module.scss'
 import { LiaWhatsapp } from "react-icons/lia"
-import axios from "axios"
 import { api } from "../../services/api"
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 
 function RandomNumbers(){
     return Math.floor(Math.random() * 23)
@@ -14,52 +13,59 @@ function RandomNumbers(){
 
 
 export function Vagas({ course }){
-    const [courseCorrect, setCourseCorrect] = useState(course)
-    const [numberVencace, setNumberVecance] = useState(40)
-    const [responseApi, setResponseApi] = useState("")
-    const vacanciesReady = responseApi !== "" && numberVencace !== undefined
+    const courseCorrect = useMemo(() => course.replaceAll('-', '_'), [course])
+    const [numberVencace, setNumberVecance] = useState(null)
+    const [isLoadingVacancies, setIsLoadingVacancies] = useState(true)
+    const vacanciesReady = !isLoadingVacancies && numberVencace !== null && numberVencace !== undefined
 
     useEffect(() => {
+        let isMounted = true
 
         async function GetNumberVecance(){
-            if(responseApi == ""){ 
-                const test = await api.post('vagas/vagas', {course}) // Pegue a resposta e adicione na state para não chamar toda hora
-                console.log('TESTE API', test.data.getNumberVencace)
-                setResponseApi(test.data.getNumberVencace)
+            setIsLoadingVacancies(true)
 
-            }
-            
-            
-            if(courseCorrect.includes('-')){  //Se houver "-" altere para "_"
-                //console.log(courseCorrect, 'COURSE ANTES')
-                setCourseCorrect(courseCorrect.replaceAll('-','_'))
+            try {
+                const response = await api.post('vagas/vagas', {course})
+                const vacanciesByCourse = response.data?.getNumberVencace ?? {}
+                let vacancies = vacanciesByCourse[courseCorrect]
 
-            }
-            
-            setNumberVecance(responseApi[`${courseCorrect}`])
-            console.log(numberVencace)
-            if(numberVencace == false){
-                try {
-                    console.log('ENTROU NO SE DO VALOR 0...')
-                    
+                if(vacancies === false || vacancies === 0){
+                    vacancies = RandomNumbers()
+
                     await api.post('vagas/alterar', {
                         course: {
                             [courseCorrect]: true,
                         },
                         value: {
-                            [courseCorrect]: Math.floor(Math.random() * 23)
+                            [courseCorrect]: vacancies
                         }
                     })
-                } catch(e) {
-                    console.log(e.message)
+                }
+
+                if(isMounted){
+                    setNumberVecance(vacancies)
+                }
+            } catch(e) {
+                console.log(e.message)
+            } finally {
+                if(isMounted){
+                    setIsLoadingVacancies(false)
                 }
             }
-            //console.log(courseCorrect, 'COURSE DEPOIS')
        }
+
        GetNumberVecance()
-    }, [responseApi, numberVencace])
+
+       return () => {
+            isMounted = false
+       }
+    }, [course, courseCorrect])
 
     async function handleButtonContact(){
+        if(numberVencace === null || numberVencace === undefined){
+            return
+        }
+
         setTimeout(async () => {
             try {
                 console.log('ENTROU NO TIME OUT')
@@ -92,7 +98,7 @@ export function Vagas({ course }){
         </Link>
         <div className={styles.vacanciesStatus} aria-live="polite">
             {vacanciesReady ? (
-                <span className={styles.vacanciesCount}>{numberVencace ? numberVencace : "20"} vagas restantes</span>
+                <span className={styles.vacanciesCount}>{numberVencace} vagas restantes</span>
             ) : (
                 <span className={styles.vacanciesLoading}>
                     <span className={styles.loadingDot}></span>

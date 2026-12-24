@@ -3,18 +3,18 @@ import { Header } from './components/Header/Header'
 import Script from 'next/script'
 import './globals.scss'
 import Image from 'next/image'
-import { inter } from './fonts'
+import { amsi, editorial } from './fonts'
 
 
 export const metadata = {
-  title: 'INICIO | Faculdade Zacarias de Góes',
-   description: "Faculdade em Valença - BA",
+  title: 'UNIFAZAG | Graduação em Valença • Processo Seletivo 2027.1',
+   description: "Centro Universitário Zacarias de Góes em Valença, BA",
   metadataBase: new URL("https://matriculas.fazag.edu.br"),
   openGraph: {
-    title: "Inscrições Abertas - FAZAG",
-    description: "Garanta sua vaga nos cursos da FAZAG! Matrículas online de forma fácil e rápida.",
+    title: "Inscrições Abertas - UNIFAZAG",
+    description: "Garanta sua vaga nos cursos da UNIFAZAG! Matrículas online de forma fácil e rápida.",
     url: "https://matriculas.fazag.edu.br",
-    siteName: "FAZAG",
+    siteName: "UNIFAZAG",
     locale: "pt_BR",
     type: "website",
   },
@@ -56,7 +56,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 {/*End Meta Pixel Code*/}
       </head>
 
-      <body className={inter.className}>
+      <body className={amsi.className + ' ' + editorial.variable}>
           <Header/>
           {children}
           

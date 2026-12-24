@@ -1,17 +1,18 @@
+:root { --wrap: min(88%, 1240px); --red: #e23e43; }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   --light-gray: #757575;
-  --dark-gray: #2c2322;
-  --page-bg: #F5F0EF;
-  --brand-main: #9D6C65;
-  --accent: #F8C377;
-  --cta: #C21E7C;
-  --text-main: #2c2322;
-  --text-soft: #665653;
-  --blue: #F8C377;
+  --dark-gray: #153e57;
+  --page-bg: #f5f8fa;
+  --brand-main: #1b5677;
+  --accent: #ffd3af;
+  --cta: #bb2934;
+  --text-main: #153e57;
+  --text-soft: #486071;
+  --blue: #ffd3af;
   --buttons-text: #000;
   --buttons-text-hover: #fff;
   --white: #fff;
@@ -38,3 +39,5 @@ body {
 .ql-editor{
   min-height: 200px;
 }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }

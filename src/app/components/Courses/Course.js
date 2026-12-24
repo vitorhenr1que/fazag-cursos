@@ -1,58 +1,40 @@
+'use client'
+
+import { useState } from 'react'
 import Link from 'next/link'
+import { PrismicNextImage } from '@prismicio/next'
+import { FiArrowUpRight, FiSearch } from 'react-icons/fi'
 import styles from './styles.module.scss'
 
-const courseCtas = {
-    administracao: 'Quero liderar negócios',
-    'ciencias contabeis': 'Quero atuar com gestão financeira',
-    'educacao fisica': 'Quero trabalhar com movimento e saúde',
-    enfermagem: 'Quero cuidar de vidas',
-    fisioterapia: 'Quero reabilitar movimentos',
-    odontologia: 'Quero transformar sorrisos',
-    psicologia: 'Quero cuidar de pessoas',
-    'servico social': 'Quero promover transformação social',
-    fonoaudiologia: 'Quero cuidar da comunicação',
-    direito: 'Quero construir minha carreira jurídica',
+function normalize(text) {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 }
 
-function normalizeText(value) {
-    return value
-        ?.normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .trim()
-}
-
-function getCourseCta(course) {
-    const normalizedCourse = normalizeText(course)
-
-    return courseCtas[normalizedCourse] || `Quero conhecer ${course}`
-}
-
-export function Course({image, course, totalValue, saleValue, link, hr}){
-
-    return (
-        <>
-    <div className={styles.courseContainer}>
-        <div className={styles.imgCourseDiv}>
-            <Link className={styles.links} href={link}>
-            {image}
-            </Link>
-        </div>
-
-        <div className={styles.textCourseContainer}>
-            <Link href={link} className={styles.links}>
-            <h3>{course}</h3>
-            </Link>
-            <span>Conheça a matriz, diferenciais e possibilidades de carreira em {course}.</span>
-            {/* <span>{totalValue}/mês</span> */}
-            {/* <span>{saleValue}/mês</span> */}
-        </div>
-
-        <Link className={styles.buttonMore} href={link}>
-            <button>{getCourseCta(course)}</button>
-        </Link>
-    </div>
-    {hr && <hr/>}
-    </>
-    )
+export function Catalog({ courses }) {
+  const [query, setQuery] = useState('')
+  const matches = courses.filter(course => normalize(course.title).includes(normalize(query)))
+  return (
+    <section id="nossos-cursos" className={styles.catalog}>
+      <div className={styles.heading}>
+        <h2>Nossos <em>cursos</em></h2>
+        <label>
+          <FiSearch />
+          <input type="search" placeholder="Buscar curso" aria-label="Buscar curso"
+            value={query} onChange={event => setQuery(event.target.value)} />
+        </label>
+      </div>
+      <div className={styles.grid}>
+        {matches.map(({ uid, title, image, grau, duration }) => (
+          <Link key={uid} href={`/cursos/${uid}`}>
+            <PrismicNextImage field={image} alt="" sizes="(max-width:600px) 90vw, (max-width:960px) 44vw, 300px" />
+            <div>
+              <span>{[grau, duration].filter(Boolean).join(' • ')}</span>
+              <h3>{title.replace(/ \(.*\)$/, '')} <FiArrowUpRight /></h3>
+            </div>
+          </Link>
+        ))}
+      </div>
+      {!matches.length && <p role="status">Nenhum curso encontrado. Tente outro nome.</p>}
+    </section>
+  )
 }

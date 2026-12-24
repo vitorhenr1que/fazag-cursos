@@ -35,7 +35,7 @@ export function FiveReasons() {
     <section className={styles.trueContainer} aria-labelledby="por-que-fazag">
       <div className={`container ${styles.containerReasons}`}>
         <div className={styles.heading}>
-          <span>Por que escolher a FAZAG?</span>
+          <span>Por que escolher a UNIFAZAG?</span>
           <h2 id="por-que-fazag">Uma formação feita para quem quer sair do lugar</h2>
           <p>
             Mais do que iniciar um curso, você encontra suporte, estrutura e uma trajetória acadêmica conectada ao futuro que deseja construir.

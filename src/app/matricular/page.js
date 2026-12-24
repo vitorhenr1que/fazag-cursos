@@ -108,7 +108,7 @@ export default function Matricular(){
 
           {loading && <Loading/>}
 
-        <h1>Inscrições FAZAG {actualDate}</h1>
+        <h1>Inscrições UNIFAZAG {actualDate}</h1>
 
         <form className={styles.formContainer} onSubmit={handleSubmit}>
             <div className={styles.inputContainer}>
@@ -126,7 +126,7 @@ export default function Matricular(){
             <div className={styles.containerSelect}>
                 <div className={styles.divSelect}>
                     <select name='conheceu' defaultValue={"0"} id='psSelectOne' className={styles.select}>
-                        <option className={styles.optionOne} value="0" disabled>Como conheceu a FAZAG?</option>
+                        <option className={styles.optionOne} value="0" disabled>Como conheceu a UNIFAZAG?</option>
                         <option value="Facebook">Facebook</option>
                         <option value="Instagram">Instagram</option>
                         <option value="Google">Google</option>

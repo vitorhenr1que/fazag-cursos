@@ -1,38 +1,214 @@
-.slideContainer {
-    background: var(--brand-main);
-    padding: 4rem 0;
+.gallery {
+  background: white;
+  color: var(--text-main);
+  padding: clamp(40px, 5vw, 74px) 0;
+  button {
+    border: none;
+    background: none;
+    color: inherit;
+    padding: 0;
+    cursor: pointer;
+  }
+  button:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
+  }
+  dialog {
+    margin: auto;
+    padding: 0;
+    border: none;
+    color: white;
+    background: transparent;
+    width: min(94vw, 1320px);
+    max-width: none;
+    overflow: visible;
+  }
+  dialog::backdrop {
+    background: rgba(6, 25, 39, 0.96);
+  }
 }
-
-.carouselDiv {
-    position: relative;
-    width: min(1180px, calc(100% - 2rem));
-    height: min(68vh, 620px);
-    margin: 0 auto;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 24px 60px rgba(44, 35, 34, .22);
-
-    .imgCarouselDiv {
-        height: 100%;
-    }
+.inner {
+  width: var(--wrap);
+  margin: auto;
 }
-
-.titleCarousel {
-    color: #fff;
-    text-align: center;
-    font-size: clamp(1.45rem, 3vw, 2.3rem);
-    font-weight: 800;
+.heading,
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.heading {
+  margin-bottom: 30px;
+  h2 {
+    font-size: clamp(36px, 3.8vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.12;
     margin: 0;
-    padding: 0 1rem 1.5rem;
+  }
+  em {
+    font-family: var(--editorial);
+    font-weight: 900;
+    color: var(--red);
+  }
 }
-
-@media(max-width: 500px) {
-    .slideContainer {
-        padding: 3rem 0;
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  span {
+    margin-right: 10px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  b {
+    font-size: 20px;
+  }
+}
+.controls button,
+.gallery .close {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  width: 46px;
+  height: 46px;
+  &:hover {
+    background: var(--brand-main);
+    border-color: var(--brand-main);
+    color: white;
+  }
+}
+.hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 18px;
+    aspect-ratio: 1.22;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    color: white;
+    padding: clamp(18px, 2vw, 28px);
+    text-align: left;
+  }
+  button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 40%, rgba(5, 32, 50, 0.9));
+    z-index: -1;
+  }
+  img {
+    object-fit: cover;
+    z-index: -2;
+  }
+  span {
+    font-size: clamp(21px, 1.8vw, 27px);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  svg {
+    font-size: 21px;
+    margin-bottom: 3px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track img {
+    transition: transform 0.45s;
+    animation: reveal 0.28s ease-out;
+  }
+  .track button:hover img {
+    transform: scale(1.05);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.6;
+    transform: translateX(8px);
+  }
+}
+.large {
+  position: relative;
+  height: 68vh;
+  height: 68dvh;
+  img {
+    object-fit: contain;
+  }
+}
+.gallery .close {
+  margin: 0 0 12px auto;
+}
+.caption {
+  margin-top: 14px;
+  font-size: 18px;
+}
+@media (max-width: 960px) {
+  .track {
+    grid-template-columns: repeat(2, 1fr);
+    button:last-child {
+      display: none;
     }
-
-    .carouselDiv {
-        width: calc(100% - 1rem);
-        height: 56vh;
+  }
+}
+@media (max-width: 680px) {
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .heading {
+    display: contents;
+    h2 {
+      font-size: clamp(32px, 8vw, 43px);
     }
+    em {
+      display: block;
+    }
+  }
+  .heading .controls {
+    order: 1;
+    span:first-child {
+      margin-right: auto;
+    }
+  }
+  .track {
+    grid-template-columns: 1fr;
+    button:nth-child(2) {
+      display: none;
+    }
+  }
+  .caption {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .large {
+    height: 56dvh;
+  }
+}
+@media (max-height: 500px) {
+  .large {
+    height: 52dvh;
+  }
+  .caption {
+    flex-direction: row;
+    margin-top: 5px;
+  }
+  .gallery .close {
+    margin-bottom: 4px;
+  }
 }

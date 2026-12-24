@@ -6,7 +6,7 @@ import { api } from "../../services/api";
 import { Loading } from "./Loading";
 import { useState } from "react";
 import axios from "axios";
-import InputMask from 'react-input-mask'
+import InputMask from '@mona-health/react-input-mask'
 import { useRouter } from "next/navigation";
 
 
@@ -114,15 +114,13 @@ export function ModalMatriz({course, courseId}) {
           <input type="email" name="email" id="email" placeholder="E-mail" className={`${styles.input}`} required/>
          
           <label htmlFor="tel" className={styles.labels}>Celular <span>*</span></label>
-         <InputMask className={`${styles.input}`} mask={"(99) 99999-9999"} maskChar="_" placeholder="(00) 00000-0000" required>
-          {(inputProps) => <input {...inputProps} type="text" name="tel" id="tel"   />}
-         </InputMask>
+         <InputMask className={styles.input} mask="(99) 99999-9999" maskPlaceholder={null} type="tel" name="tel" id="tel" placeholder="(00) 00000-0000" required />
          
           <button className={styles.enviarButton} type='submit'><span>Baixar</span></button>
         </form>
         
         <Dialog.Close asChild className={styles.close}>
-          <button className={styles.IconButton} aria-label="Close">
+          <button className={styles.IconButton} aria-label="Fechar">
             <Cross2Icon className={styles.crossIcon} />
           </button>
         </Dialog.Close>

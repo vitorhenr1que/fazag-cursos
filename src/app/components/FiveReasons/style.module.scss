@@ -53,7 +53,7 @@
     flex-direction: column;
     gap: 1.5rem;
     padding: 2.2rem;
-    border: 1px solid rgba(157, 108, 101, .16);
+    border: 1px solid rgba(27, 86, 119, .16);
     border-radius: 20px;
     background: var(--page-bg);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -62,7 +62,7 @@
     &:hover {
         transform: translateY(-5px);
         background: #fff;
-        border-color: rgba(157, 108, 101, 0.35);
+        border-color: rgba(27, 86, 119, 0.35);
         box-shadow: 0 24px 50px rgba(76, 48, 44, 0.06);
     }
 }
@@ -77,7 +77,7 @@
 
 // Bento Item 3: Highlight Brand Card
 .reasonCard:nth-child(3) {
-    background: linear-gradient(135deg, var(--brand-main) 0%, #7d504a 100%);
+    background: linear-gradient(135deg, var(--brand-main) 0%, #123850 100%);
     color: #fff;
     border-color: rgba(255, 255, 255, 0.08);
     box-shadow: 0 20px 40px rgba(76, 48, 44, 0.12);
@@ -97,7 +97,7 @@
     }
 
     &:hover {
-        background: linear-gradient(135deg, #a7756e 0%, #895851 100%);
+        background: linear-gradient(135deg, #21668c 0%, #123850 100%);
         border-color: rgba(255, 255, 255, 0.2);
         box-shadow: 0 24px 60px rgba(76, 48, 44, 0.2);
     }
